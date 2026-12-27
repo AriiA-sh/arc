@@ -40,6 +40,9 @@ if (manifest) {
   check('AI hosts are OPTIONAL permissions', manifest.optional_host_permissions?.length === 3, JSON.stringify(manifest.optional_host_permissions))
   check('auto-inject restricted to Arc/localhost', manifest.content_scripts.every((cs) => cs.matches.every((m) => m.includes('arc.io') || m.includes('arc.network') || m.includes('127.0.0.1') || m.includes('localhost'))), JSON.stringify(manifest.content_scripts[0]?.matches))
   check('popup + options wired', manifest.action?.default_popup === 'popup.html' && manifest.options_ui?.page === 'settings.html', JSON.stringify(manifest.options_ui))
+  const iconSizes = ['16', '32', '48', '128']
+  check('icon set present', iconSizes.every((s) => manifest.icons?.[s] && existsSync(join(EXT, manifest.icons[s]))), JSON.stringify(manifest.icons))
+  check('action icon set', iconSizes.every((s) => manifest.action?.default_icon?.[s]), JSON.stringify(manifest.action?.default_icon))
 }
 
 console.log(failures === 0 ? '\nALL PASS' : `\n${failures} FAILURE(S)`)

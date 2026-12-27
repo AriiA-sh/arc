@@ -173,8 +173,7 @@ export function mountUnified(root: HTMLElement): void {
       <p class="al-note"><a class="al-link" href="https://explorer.testnet.arc.io" target="_blank">Testnet explorer</a> · <a class="al-link" href="https://explorer.arc.io" target="_blank">Mainnet explorer</a> · <a class="al-link" href="https://arc.io" target="_blank">Testnet faucet (USDC)</a></p>
     </section>
 
-    <p class="al-foot">All analysis runs against Arc's real network, on your own machine. Private keys and seed phrases are never requested.<br>
-    <span class="al-note">Developer tools: <a class="al-link" href="/harness.html" target="_blank">dApp simulator</a> · <a class="al-link" href="/demo/" target="_blank">Screenshot scene</a></span></p>
+    <p class="al-foot">All analysis runs against Arc's real network, on your own machine. Private keys and seed phrases are never requested.</p>
   </div>
   `
 
@@ -242,8 +241,8 @@ export function mountUnified(root: HTMLElement): void {
     }
   })
 
-  const MODE_DISPLAYED = '0xdead00000000deadbeefdeadbeefdeadbeefdeadbeef'
-  const MODE_SIGNED = '0x13acacacacacacacacacacacacacacacacacacac'
+  const MODE_DISPLAYED = '0xff2eD082c885E697b5AACa66029116172F1629B2'
+  const MODE_SIGNED = '0xc144bBE5c094b2Fc6aDae5F113833991d07ffc69'
 
   const SCENES: Record<string, { human: string; txTo: string; findings: Array<{ severity: string; rule: string; reason: string; evidence: string; limitation: string }> }> = {
     risky: {
@@ -256,14 +255,14 @@ export function mountUnified(root: HTMLElement): void {
     },
     unlimited: {
       human: 'Approve USDC',
-      txTo: '0x178c1d0e89f2ec48e94ef9ee990bd0a9eefc9b2b',
+      txTo: '0x61052806aC71C2Ad4a5b4b4604D5e970076ECca8',
       findings: [
         { severity: 'severe', rule: 'Unlimited approval', reason: 'The spender can move any amount of your USDC forever.', evidence: 'amount = max uint256', limitation: 'Not yet checked for existing allowances.' },
       ],
     },
     ok: {
       human: 'Send USDC',
-      txTo: '0x1111111111111111111111111111111111111111',
+      txTo: '0x939427D64e16AC76F7C757fa9AD3aEc587313361',
       findings: [],
     },
   }

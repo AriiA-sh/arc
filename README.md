@@ -222,7 +222,7 @@ Specifically:
    state changes (allowance churn) aren't re-triggered within a tab's lifetime.
 5. **AI explanations don't drive decisions.** Detection is deterministic; AI only rewords. If AI
    is off or keyless, behavior is unchanged.
-6. **Store-ready ≠ unpacked-ready.** No signed store build, no icon set, no packaging for
+6. **Unpacked-ready, not store-published.** No signed store build, no packaging for
    Chrome Web Store / Firefox, no cross-browser CI, no audit attestation yet.
 7. **Only EVM-EOA flows.** Gateways/account-abstraction signing (e.g. smart-account signing via
    SDK such as MetaMask-layer SDKs) is out of scope for v1.

@@ -1,8 +1,9 @@
 import { build } from 'esbuild'
-import { writeFile, mkdir, rm } from 'node:fs/promises'
+import { copyFile, writeFile, mkdir, rm } from 'node:fs/promises'
 
 const OUT = 'dist-extension'
 const watch = process.argv.includes('--watch')
+const ICON_SIZES = [16, 32, 48, 128]
 
 async function main() {
   await rm(OUT, { recursive: true, force: true })
@@ -39,6 +40,10 @@ async function main() {
     console.log('watching…')
   } else {
     for (const [i, e] of entries.entries()) console.log(`built ${e.in} -> ${OUT}/${e.out}.js (${results[i].metafile ? 'ok' : 'ok'})`)
+    await mkdir(`${OUT}/icons`, { recursive: true })
+    for (const size of ICON_SIZES) {
+      await copyFile(`extension/icons/icon${size}.png`, `${OUT}/icons/icon${size}.png`)
+    }
     await writeManifest()
   }
 }
@@ -46,8 +51,9 @@ async function main() {
 const manifest = {
   manifest_version: 3,
   name: 'Arc Lens',
-  version: '0.1.0',
-  description: 'Understand → Warn → Explain. Transaction intelligence for Arc at the moment of signing.',
+  version: '1.0.0',
+  description: 'Understand, warn, explain: transaction intelligence for Arc at the moment of signing.',
+  icons: Object.fromEntries(ICON_SIZES.map((size) => [String(size), `icons/icon${size}.png`])),
   // Privacy-first: no <all_urls>. The extension reaches out only to Arc's own
   // public RPCs, injects content scripts only on Arc-owned domains (and the
   // local dev harness), and on any other site the user MUST click the action
@@ -95,6 +101,7 @@ const manifest = {
   action: {
     default_popup: 'popup.html',
     default_title: 'Arc Lens',
+    default_icon: Object.fromEntries(ICON_SIZES.map((size) => [String(size), `icons/icon${size}.png`])),
   },
   options_ui: { page: 'settings.html', open_in_tab: true },
 }

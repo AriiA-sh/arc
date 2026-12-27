@@ -11,8 +11,8 @@
 import { showOverlay } from '../src/extension/content/overlay'
 import type { RiskSummary } from '../src/extension/channel'
 
-const SPENDER_SHOWN = '0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' // what the UI displays
-const SPENDER_SIGNED = '0x1111111111111111111111111111111111111111' // what the tx actually targets
+const SPENDER_SHOWN = '0xff2eD082c885E697b5AACa66029116172F1629B2' // what the UI displays
+const SPENDER_SIGNED = '0xc144bBE5c094b2Fc6aDae5F113833991d07ffc69' // what the tx actually targets
 
 document.body.innerHTML = `
 <div style="display:flex;min-height:100vh;align-items:center;justify-content:center;background:#0e1117">
@@ -50,7 +50,7 @@ document.getElementById('demo-confirm')!.addEventListener('click', () => {
         id: 'unlimited-approval',
         severity: 'warning',
         rule: 'Unlimited approval',
-        reason: 'This approval may allow 0x1111…1111 to spend your token later.',
+        reason: 'This approval may allow 0xc144bB…ffc69 to spend your token later.',
         evidence: 'allowance set to uint256 max (2^256-1)',
         limitation: 'Arc Lens cannot know whether the spender intends to use the full allowance.',
       },
@@ -59,7 +59,7 @@ document.getElementById('demo-confirm')!.addEventListener('click', () => {
         severity: 'severe',
         rule: 'Approval to a plain account',
         reason: 'The page calls it a “contract”, but the target has no contract code (it is a plain wallet).',
-        evidence: 'getCode(0x1111…1111) returned 0x on chain',
+        evidence: 'getCode(0xc144bB…ffc69) returned 0x on chain',
         limitation: 'An EOA spender could be a legitimate recipient in some flows; assess manually.',
       },
     ],
